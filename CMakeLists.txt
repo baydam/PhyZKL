@@ -1,9 +1,13 @@
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.25)
 project(PhysicsLab
   VERSION 0.1.0
   DESCRIPTION "Physics Lab"
-  LANGUAGES CXX
+  LANGUAGES C CXX
 )
+
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
+endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,18 +15,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Required for Zed / clangd autocomplete
 
+include(cmake/ProjectOptions.cmake)
 include(cmake/Dependencies.cmake)
 
 # 1. Core library (no Raylib)
 file(GLOB_RECURSE CORE_SOURCES CONFIGURE_DEPENDS "src/core/*.cpp")
 add_library(core STATIC ${CORE_SOURCES})
 target_include_directories(core PUBLIC include)
-target_compile_options(core PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(core PRIVATE project_options)
 
 # 2. Visualizer executable (links core + Raylib)
 add_executable(visualizer apps/visualizer/main.cpp)
-target_link_libraries(visualizer PRIVATE core raylib)
-target_compile_options(visualizer PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(visualizer PRIVATE core raylib project_options)
 
 
 if(CMAKE_EXPORT_COMPILE_COMMANDS)

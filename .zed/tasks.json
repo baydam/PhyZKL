@@ -1,0 +1,8 @@
+[
+  {
+    "label": "Build & Run Visualizer",
+    "command": "cmake --build --preset debug && ./build/debug/visualizer",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  }
+]

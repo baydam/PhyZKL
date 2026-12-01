@@ -3,6 +3,12 @@
     "label": "Build & Run Visualizer",
     "command": "cmake --build --preset debug && ./build/debug/visualizer",
     "use_new_terminal": false,
-    "allow_concurrent_runs": false
-  }
+    "allow_concurrent_runs": false,
+  },
+  {
+    "label": "Build & Run Tests",
+    "command": "cmake --preset debug && cmake --build --preset debug --target tests && ASAN_OPTIONS=detect_leaks=0 ./build/debug/tests --reporter console",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+  },
 ]

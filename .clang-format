@@ -1,0 +1,6 @@
+BasedOnStyle: LLVM
+IndentWidth: 2
+PointerAlignment: Right
+BreakBeforeBraces: Mozilla
+AllowShortFunctionsOnASingleLine: All
+AllowShortBlocksOnASingleLine: Always

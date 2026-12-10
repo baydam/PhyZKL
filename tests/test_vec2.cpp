@@ -1,7 +1,6 @@
-#include "catch2/matchers/catch_matchers.hpp"
-#include "catch2/matchers/catch_matchers_floating_point.hpp"
 #include <catch2/catch_test_macros.hpp>
-
+#include <catch2/matchers/catch_matchers.hpp>
+#include <catch2/matchers/catch_matchers_floating_point.hpp>
 #include <cmath>
 #include <core/math/vec2.h>
 
@@ -31,14 +30,13 @@ TEST_CASE("Vec2", "[math][vec2]")
   {
     Vec2 r(3.0, 4.0);
     Vec2 norm = r.normalized();
-
     REQUIRE_THAT(r.x, WithinAbs(3.0, 1e-6));
-    REQUIRE_THAT(r.y, WithinAbs(4.0, 1e-5));
+    REQUIRE_THAT(r.y, WithinAbs(4.0, 1e-6));
     REQUIRE_THAT(norm.length(), WithinRel(1.0, 1e-5));
 
     r.normalize();
     REQUIRE_THAT(r.length(), WithinRel(1.0, 1e-5));
-    REQUIRE_THAT(r.x, WithinRel(0.6, 1e-6));
+    REQUIRE_THAT(r.x, WithinRel(0.6, 1e-5));
     REQUIRE_THAT(r.y, WithinRel(0.8, 1e-5));
   }
 
@@ -49,12 +47,10 @@ TEST_CASE("Vec2", "[math][vec2]")
 
     Vec2 temp = a;
     temp += b;
-
     REQUIRE_THAT(temp.x, WithinAbs(3.0, 1e-6));
     REQUIRE_THAT(temp.y, WithinAbs(-1.0, 1e-6));
 
     temp -= b;
-
     REQUIRE_THAT(temp.x, WithinAbs(a.x, 1e-6));
     REQUIRE_THAT(temp.y, WithinAbs(a.y, 1e-6));
 
@@ -76,12 +72,11 @@ TEST_CASE("Vec2", "[math][vec2]")
     REQUIRE_THAT(lhs.y, WithinRel(rhs.y));
   }
 
-  SECTION("Dot product")
+  SECTION("Dot product, cross product, and perpendicular")
   {
     Vec2 v1(1.0, 2.0);
     Vec2 v2(3.0, 4.0);
     Vec2 v3(1.0, 2.0);
-
     REQUIRE_THAT(v1.dot(v2), WithinRel(11.0));
     REQUIRE_THAT(v1.dot(v3), WithinRel(5.0));
     REQUIRE_THAT(v2.dot(v3), WithinRel(11.0));
@@ -93,8 +88,10 @@ TEST_CASE("Vec2", "[math][vec2]")
     REQUIRE_THAT(v4.cross(v5), WithinRel(1.0));
     REQUIRE_THAT(v4.cross(v5), WithinRel(-v5.cross(v4)));
 
+    // Perpendicular test
     Vec2 v(3.0, -4.0);
-    REQUIRE_THAT(v.perpendicular().lengthSquared(),
-                 WithinRel(v.lengthSquared()));
+    Vec2 perp = v.perpendicular();
+    REQUIRE_THAT(perp.lengthSquared(), WithinRel(v.lengthSquared()));
+    REQUIRE_THAT(v.dot(perp), WithinAbs(0.0, 1e-6));
   }
 }

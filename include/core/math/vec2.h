@@ -17,12 +17,16 @@ struct Vec2
   void normalize();
 
   [[nodiscard]] constexpr double dot(const Vec2 &rhs) const
-  { return x * rhs.x + y * rhs.y; }
+  {
+    return x * rhs.x + y * rhs.y;
+  }
 
   // Cross product of two vectors
   // Returns the magnitude of the vector perpendicular to both vectors
   [[nodiscard]] constexpr double cross(const Vec2 &rhs) const
-  { return x * rhs.y - y * rhs.x; }
+  {
+    return x * rhs.y - y * rhs.x;
+  }
   [[nodiscard]] constexpr Vec2 perpendicular() const { return Vec2(-y, x); }
 
   constexpr Vec2 &operator+=(const Vec2 &rhs)

@@ -46,17 +46,18 @@ endif()
 include(CTest)
 
 if(BUILD_TESTING)
-    add_executable(tests
+  add_executable(tests
         tests/test_vec2.cpp
+        tests/test_integrators.cpp
     )
 
-    target_link_libraries(tests PRIVATE
+  target_link_libraries(tests PRIVATE
         core
         Catch2::Catch2WithMain
         project_options
     )
 
-    list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
-    include(Catch)
-    catch_discover_tests(tests)
+  list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
+  include(Catch)
+  catch_discover_tests(tests)
 endif()

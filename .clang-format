@@ -1,7 +1,35 @@
 BasedOnStyle: LLVM
-IndentWidth: 2
-PointerAlignment: Right
+Standard: c++20
+
+# Indentation
+TabWidth: 2
+IndentCaseLabels: true
+
+# Braces
 BreakBeforeBraces: Mozilla
-AllowShortFunctionsOnASingleLine: All
+
+# Line length
+ColumnLimit: 88
+
+# Pointers and references
+PointerAlignment: Right
+
+# Short statements
+AllowShortFunctionsOnASingleLine: Inline
 AllowShortBlocksOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: WithoutElse
+
+# Functions and templates
+AlwaysBreakTemplateDeclarations: "Yes"
+
+# Includes
+IncludeBlocks: Regroup
+IncludeCategories:
+  # 1. Local project headers in quotes: #include "..."
+  - Regex: '^".*"'
+    Priority: 1
+    SortPriority: 1
+  # 2. Library / system headers in angle brackets: #include <...>
+  - Regex: "^<.*>"
+    Priority: 2
+    SortPriority: 2

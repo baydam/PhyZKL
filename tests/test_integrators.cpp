@@ -7,7 +7,7 @@
 
 using Catch::Matchers::WithinAbs;
 using core::math::explicitEulerStep;
-using core::math::rk4Step;
+using core::math::rungeKutta4Step;
 using core::math::State;
 using core::math::symplecticEulerStep;
 using core::math::Vec2;
@@ -72,7 +72,7 @@ TEST_CASE("Constant acceleration", "[math][integrators]")
   {
     State s = init;
     for (int i = 0; i < steps; i++)
-      s = rk4Step(s, i * dt, dt, gravity);
+      s = rungeKutta4Step(s, i * dt, dt, gravity);
 
     REQUIRE_THAT(s.pos.x, WithinAbs(posX, 1e-12));
     REQUIRE_THAT(s.pos.y, WithinAbs(posY, 1e-12));
@@ -146,7 +146,7 @@ TEST_CASE("Simple harmonic oscillator convergence", "[math][integrators]")
       const double dt = T / steps;
       State s = init;
       for (int i = 0; i < steps; i++)
-        s = rk4Step(s, i * dt, dt, oscillator);
+        s = rungeKutta4Step(s, i * dt, dt, oscillator);
 
       // RK4's global error scales as dt^4, with a small allowance for roundoff.
       const double tolerance = 0.02 * dt * dt * dt * dt + 1e-14;
@@ -176,7 +176,7 @@ TEST_CASE("Time-dependent acceleration", "[math][integrators]")
     State s = init;
 
     for (int i = 0; i < steps; i++)
-      s = rk4Step(s, i * dt, dt, acceleration);
+      s = rungeKutta4Step(s, i * dt, dt, acceleration);
 
     REQUIRE_THAT(s.pos.x, WithinAbs(exactPos, 1e-12));
     REQUIRE_THAT(s.vel.x, WithinAbs(exactVel, 1e-12));
@@ -222,7 +222,7 @@ TEST_CASE("Step-halving convergence", "[math][integrators]")
     REQUIRE_THAT(ratio(velocityVerletStep<A>), WithinAbs(4.0, 0.15));
   }
 
-  SECTION("RK4") { REQUIRE_THAT(ratio(rk4Step<A>), WithinAbs(16.0, 0.5)); }
+  SECTION("RK4") { REQUIRE_THAT(ratio(rungeKutta4Step<A>), WithinAbs(16.0, 0.5)); }
 }
 
 TEST_CASE("Linear drag", "[math][integrators]")
@@ -278,7 +278,7 @@ TEST_CASE("Linear drag", "[math][integrators]")
     State s = init;
 
     for (int i = 0; i < steps; ++i)
-      s = rk4Step(s, i * dt, dt, drag);
+      s = rungeKutta4Step(s, i * dt, dt, drag);
 
     REQUIRE_THAT(s.pos.x, WithinAbs(exactPos, 1e-9));
     REQUIRE_THAT(s.vel.x, WithinAbs(exactVel, 1e-9));

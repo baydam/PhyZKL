@@ -37,7 +37,6 @@ template <Acceleration A>
 symplecticEulerStep(const State &state, double t, double dt,
                     A &&accelFunc) noexcept(noexcept(accelFunc(state, t)))
 {
-
   // Acceleration as a callable
   const Vec2 accel = accelFunc(state, t);
   // Update the new velocity and use it to update position
@@ -70,7 +69,7 @@ velocityVerletStep(const State &state, double t, double dt,
 // Classical RK4
 template <Acceleration A>
 [[nodiscard]] constexpr State
-rk4Step(const State &state, double t, double dt,
+rungeKutta4Step(const State &state, double t, double dt,
         A &&accelFunc) noexcept(noexcept(accelFunc(state, t)))
 {
   const double halfDt = 0.5 * dt;
@@ -80,14 +79,12 @@ rk4Step(const State &state, double t, double dt,
   const Vec2 a1 = accelFunc(state, t);
 
   // Stage 2: midpoint using k1 (t + dt/2)
-  const State s2{.pos = state.pos + v1 * halfDt,
-                 .vel = state.vel + a1 * halfDt};
+  const State s2{.pos = state.pos + v1 * halfDt, .vel = state.vel + a1 * halfDt};
   const Vec2 v2 = s2.vel;
   const Vec2 a2 = accelFunc(s2, t + halfDt);
 
   // Stage 3: midpoint using k2 (t + dt/2)
-  const State s3{.pos = state.pos + v2 * halfDt,
-                 .vel = state.vel + a2 * halfDt};
+  const State s3{.pos = state.pos + v2 * halfDt, .vel = state.vel + a2 * halfDt};
   const Vec2 v3 = s3.vel;
   const Vec2 a3 = accelFunc(s3, t + halfDt);
 

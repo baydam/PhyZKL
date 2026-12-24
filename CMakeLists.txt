@@ -25,7 +25,10 @@ target_include_directories(core PUBLIC include)
 target_link_libraries(core PRIVATE project_options)
 
 # 2. Visualizer executable (links core + Raylib)
-add_executable(visualizer apps/visualizer/main.cpp)
+add_executable(visualizer
+apps/visualizer/main.cpp
+apps/visualizer/scenes/oscillator_scene.cpp
+)
 target_link_libraries(visualizer PRIVATE
   core
   raylib
